@@ -1,0 +1,112 @@
+EvoD Trader Tim Vesh inspired Keltner Channels
+Part of the EvoD Trader toolkit.
+
+WHAT IT DOES
+A two-pair Keltner channel — an inner and an outer band on each side of the
+basis — with touch detection and alerts on all four.
+
+The standard Keltner Channels indicator gives you one band per side, which
+answers "is price extended?" with a yes or a no. Running two multipliers
+instead turns that into a gradient: price tagging the 3x band is stretched,
+price tagging the 4x band is stretched considerably further, and the zone
+shaded between them is where the distinction actually lives.
+
+Inspired by Tim Vesh's approach to channel trading.
+
+THE BANDS
+Basis is a 13-period EMA by default (switchable to SMA). Band distance is
+ATR(10) by default, with True Range and Range available as alternatives —
+the same three Bands Style options as the stock indicator.
+
+    Outer bands   4.0x   solid lines
+    Inner bands   3.0x   dashed lines
+    Basis                yellow
+
+Only the outer zones are shaded — the gap between inner and outer on each
+side. The inner channel is deliberately left unfilled so the chart doesn't
+turn into a wash of colour across the whole range price normally occupies.
+
+The two multiplier inputs are sorted internally, so "inner" and "outer"
+stay truthful no matter which way round you type them. Set the first to 4
+and the second to 3 and the labels still describe what you see.
+
+TOUCH DETECTION
+A touch can be defined two ways:
+
+    Wick (high/low)   the bar's extreme reaches the band — default
+    Close             only the close counts
+
+Wick catches the rejection that happened intrabar. Close ignores it unless
+price actually finished there. Which one you want depends on whether you're
+watching for exhaustion or for acceptance.
+
+TOLERANCE
+Set a tolerance and a touch registers once price is within that percentage
+of the band, rather than requiring an exact tag.
+
+The percentage is measured against each band's own basis-to-band distance,
+not against price. This matters: it means the tolerance scales with
+volatility instead of being a fixed number of points that is too loose on a
+quiet day and too tight on a fast one, and it stays proportionally the same
+on the inner and outer bands rather than being effectively tighter on the
+band that sits further out.
+
+FIRST TOUCH ONLY
+On by default. Each of the four bands arms independently and fires once when
+price first reaches it, then stays silent until price leaves that band and
+comes back.
+
+Without this, a bar riding along the outer band fires on every bar of the
+run — which is the behaviour that makes band alerts unusable on a trending
+instrument. Turn it off if you specifically want the repeat.
+
+ON-CHART MARKERS
+Triangles mark inner touches, diamonds mark outer touches. A bar that tags
+both shows only the diamond, so the stronger event is what you read at a
+glance instead of two overlapping marks.
+
+ALERTS
+Six ready-made alert conditions, selectable in TradingView's alert dialog:
+
+    Inner upper touched
+    Inner lower touched
+    Outer upper touched
+    Outer lower touched
+    Either outer band touched
+    Any band touched
+
+Each message carries the ticker, the timeframe and the price.
+
+There is also an optional dynamic alert. Turn it on, create one alert set to
+"Any alert() function call", and a single alert covers all four bands — the
+message names which band was touched, its multiplier, and the band's actual
+price level at the time. Useful if you're watching a watchlist and don't want
+to maintain four alerts per symbol.
+
+SETTINGS SUMMARY
+  Length, Source, Use Exponential MA, Bands Style, ATR Length — the stock
+    Keltner inputs, unchanged.
+  Multiplier inner / outer — the two band distances.
+  Touch definition — wick or close.
+  Tolerance — percentage of band width; 0 is an exact touch.
+  First touch only — re-arm behaviour.
+  Mark touches on chart — the triangles and diamonds.
+  Also fire alert() with a dynamic message — the single-alert mode.
+
+CREDIT
+The channel calculation and its inputs come from TradingView's built-in
+Keltner Channels indicator, kept unchanged so the bands match what you would
+get from the stock script at the same settings. The second band pair, the
+touch detection, the tolerance model, the re-arm logic, the markers and the
+alerts are the additions.
+
+NOTES
+This marks where price reached a band. It does not tell you what price will
+do next — a touch of the outer band is a reversion setup to one trader and a
+breakout confirmation to another, and this indicator takes no position on
+which of those you are.
+
+No entries, no exits, no backtest. Volatility context and alerting only.
+
+Nothing here is financial advice. Trading futures involves substantial risk
+of loss.
