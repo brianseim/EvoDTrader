@@ -1,0 +1,2 @@
+# GitHub Pages reads this verbatim at build time; keep it LF-only.
+docs/CNAME text eol=lf
