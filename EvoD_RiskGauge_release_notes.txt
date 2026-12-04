@@ -1,0 +1,89 @@
+EvoD Risk Gauge — Release Notes
+Part of the EvoD Trader toolkit.
+
+Paste the relevant block into TradingView's "Release Notes" field when
+publishing an update. The first publication uses the full description
+instead (EvoD_RiskGauge_description.txt); release notes start at v1.1.
+Newest entry first.
+
+
+────────────────────────────────────────────────────────────────────────
+v1.0 — 2026-12-04 — Initial release
+────────────────────────────────────────────────────────────────────────
+Converts the charted symbol's ATR into account dollars and prints it as a
+two-line readout in the corner of its own pane:
+
+    EvoD RG: $111
+    ATR(14): 11.1
+
+• Dollars per 1.00 move are read from TradingView's own symbol spec, so
+  futures, stocks and forex are all covered with no hardcoded symbol list.
+• Built-in cross-check table for ES/MES, NQ/MNQ, YM/MYM, RTY/M2K, CL/MCL
+  and GC/MGC. It never overrides the feed — it fills in if the feed
+  reports no point value, and flags an orange "!" if the two disagree by
+  more than 1%.
+• Position sizing: set Contracts / Shares and the figure scales, labelling
+  itself (EvoD RG x3: $333).
+• ATR period, timeframe (blank follows the chart) and smoothing
+  (RMA/SMA/EMA/WMA) are all configurable.
+• Optional detail rows: $ per 1.00 move with its source, $ per tick, ATR
+  in ticks, ATR as a percentage of price. All off by default.
+• Plots the ATR curve in its own pane, so it can replace a separate ATR
+  indicator rather than sitting beside one.
+
+
+────────────────────────────────────────────────────────────────────────
+TEMPLATE FOR FUTURE ENTRIES
+────────────────────────────────────────────────────────────────────────
+v1.x — YYYY-MM-DD — <one-line summary>
+
+Added
+• <new capability, and why it matters>
+
+Changed
+• <behaviour change — state the OLD behaviour explicitly so anyone
+  running the previous version knows what will move under them>
+
+Fixed
+• <what was wrong, and what it produced on screen>
+
+Note any changed DEFAULT separately from a changed capability: an existing
+user's saved settings keep the old value, so a default change only affects
+people adding the script fresh. That distinction confuses people if the
+note doesn't make it.
+
+
+════════════════════════════════════════════════════════════════════════
+INTERNAL — pre-release build history, not for publication
+════════════════════════════════════════════════════════════════════════
+Kept for the repo's own record. None of this was ever published, so none
+of it belongs in a TradingView release note.
+
+2026-12-04
+• Built as "EvoD PA", overlay on the price chart, readout anchored top
+  right with the dollar figure as a large headline cell.
+• Moved to its own lower pane (overlay = false) and reduced to the
+  two-line bottom-right readout, so it could merge into the existing ATR
+  pane. Detail rows defaulted off at the same time.
+• Added the knownPv() cross-check table after confirming the point value
+  comes from TradingView rather than being hardcoded.
+• Fixed CE10156: the point-value lookup was written as a ternary wrapped
+  across six lines indented 8 spaces. Pine treats a wrapped line indented
+  by a multiple of 4 spaces as a NEW statement, not a continuation, so
+  the first line ended on a dangling ":". Rewritten as an if/else chain.
+  Worth remembering — it will recur on any long wrapped expression.
+• Hoisted the knownPv() call out of its ternary so it evaluates on every
+  bar regardless of the cross-check toggle.
+• Renamed EvoD PA → EvoD Risk Gauge (short title "EvoD RG"). "PA" read as
+  price action; the script is a volatility/risk tool. Top-line text moved
+  into a "Readout Label" input so a future rename touches only
+  indicator().
+• Added the MPL 2.0 + "© EvoDTrader" header. TradingView's editor inserts
+  this automatically for scripts created from its template; scripts
+  authored outside it and pasted in have no attribution line.
+• Defaults set to Small text, ATR curve plotted and yellow, with the
+  plotted curve sharing the ATR text line's color input.
+
+NOT YET VERIFIED
+• The script has not been compiled in TradingView since the rename and
+  the CE10156 fix. Paste and compile before publishing.

@@ -1,0 +1,103 @@
+EvoD Risk Gauge — volatility measured in dollars, not points
+Part of the EvoD Trader toolkit.
+
+WHAT IT DOES
+EvoD Risk Gauge takes the Average True Range of whatever symbol you're on
+and converts it into actual account dollars, then prints it in the corner
+of its own pane under the chart:
+
+    EvoD RG: $111
+    ATR(14): 11.1
+
+WHY
+An ATR reading in points tells you nothing about money until you multiply
+it by the contract's point value — and that value differs by an order of
+magnitude between a full-size contract and its micro. An ATR of 25 is $50
+of movement on MNQ and $500 on NQ. An ATR of 5 is $25 on MES and $250 on
+ES. Same number on screen, ten times the risk.
+
+Points are the unit the chart speaks. Dollars are the unit your account,
+your stop and your daily loss limit speak. EvoD Risk Gauge removes the
+translation step so the figure you're reading is already the figure that
+hits the account.
+
+This matters most when you're moving between instruments, sizing a stop
+against a fixed daily loss limit, or deciding whether a given symbol's
+typical movement is even appropriate for your account size. A volatility
+reading you have to mentally convert is a volatility reading you will
+eventually convert wrong.
+
+HOW THE DOLLAR VALUE IS DERIVED
+Dollars per 1.00 price move come from TradingView's own symbol
+specification (syminfo.pointvalue), so every instrument on the platform is
+covered automatically — futures, stocks, forex — with no hardcoded symbol
+list to go stale.
+
+As a safety net, the script also carries a small built-in reference table
+of CME point values for the majors and their micros:
+
+    ES  50     MES  5
+    NQ  20     MNQ  2
+    YM   5     MYM  0.50
+    RTY 50     M2K  5
+    CL  1000   MCL  100
+    GC  100    MGC  10
+
+That table never silently overrides the feed. It does two things: it fills
+in if the data feed reports no point value at all, and it appends an
+orange "!" to the readout if the feed's value disagrees with the known
+value by more than 1%. Turn on the "$ per 1.00 move" detail row and the
+script tells you which source it used and what the other one claimed, so
+you can see the discrepancy rather than size off a bad number. Matching is
+done on the contract root, so it works on continuous (MGC1!) and dated
+(MGCG2026) symbols alike.
+
+READING IT
+Top line is the dollar value of one ATR. Second line is the raw ATR in
+points, so you keep the conventional reading alongside the translation.
+Set "Contracts / Shares" above 1 and the top line scales to your actual
+position size and labels itself (EvoD RG x3: $333).
+
+SETTINGS
+ATR
+  Length — ATR period, default 14.
+  ATR Timeframe — blank follows the chart. Set it to D to read daily ATR
+    dollars while working on a 5-minute chart.
+  Smoothing — RMA (true Wilder ATR), SMA, EMA or WMA.
+
+Sizing
+  Contracts / Shares — multiplies the dollar figure by your position size.
+  $ per 1.00 Move — leave at 0 for automatic. Set a number to force the
+    point value if your feed reports it incorrectly.
+  Cross-check against built-in futures table — the verification described
+    above. On by default.
+
+Display
+  Anchor — which corner of the pane the readout sits in.
+  Readout Label — the text before the dollar figure, default "EvoD RG".
+  Text size, colors, show cents, ticker prefix.
+  Plot ATR line in this pane — on by default, drawn in yellow. EvoD Risk
+    Gauge draws the ATR curve itself, so it can replace a separate ATR
+    indicator rather than sitting beside one.
+
+Detail rows (all off by default, so you get just the two lines)
+  $ per 1.00 move, including which source supplied it.
+  $ per tick and ATR expressed in ticks.
+  ATR as a percentage of price.
+
+PLACEMENT
+The script loads into its own pane below the chart. To stack it with an
+ATR indicator you already run, drag the EvoD Risk Gauge pane onto that
+pane and TradingView merges them, or right-click the title and use
+Move to → Existing pane above.
+
+NOTES
+This is a measurement and position-sizing tool, not a trading system. It
+produces no entries, no exits and no alerts — it reports volatility in the
+unit that actually matters for risk.
+
+The dollar figure reflects the instrument's point value, not your broker's
+commissions, exchange fees or slippage. Budget for those separately.
+
+Nothing here is financial advice. Trading futures involves substantial
+risk of loss.
