@@ -263,3 +263,19 @@ footer .links { display: flex; gap: 18px; }
   .about { flex-direction: column; gap: 18px; }
   .about-photo { width: 104px; height: 104px; }
 }
+
+.about-name {
+  margin: 0 0 2px;
+  font-size: 1.12rem; font-weight: 650; letter-spacing: -0.015em;
+  color: var(--text);
+}
+.about-handle {
+  margin: 0 0 14px !important;
+  font-family: var(--mono); font-size: 0.78rem;
+  color: var(--text-dim);
+}
+.about-links {
+  display: flex; flex-wrap: wrap; gap: 16px;
+  margin-top: 16px !important;
+  font-size: 0.88rem;
+}
