@@ -19,14 +19,14 @@
 
 const INDICATORS = [
   {
-    name: "EvoD Risk Gauge",
+    name: "EvoD Trader Risk Gauge (RG)",
     tagline: "Volatility measured in dollars, not points.",
     blurb:
       "Converts the charted symbol's ATR into account dollars and prints it as a two-line readout in its own pane. An ATR of 25 is $50 of movement on MNQ and $500 on NQ — same number on screen, ten times the risk.",
     platform: "TradingView",
-    status: "private",
+    status: "published",
     version: "v1.0",
-    tradingview: "",
+    tradingview: "https://www.tradingview.com/script/JWC2ygOM-EvoD-Trader-Risk-Gauge-RG/",
     source: "EvoD_RiskGauge.pine",
     points: [
       "Point value read from TradingView's own symbol spec, so futures, stocks and forex all resolve with no hardcoded symbol list.",
@@ -40,9 +40,9 @@ const INDICATORS = [
     blurb:
       "Backtests range-breakout, mid-range-cross and wick-rejection strategies anchored to the New York, London or Tokyo open, or the CME's daily reopen. Twelve signal families run through one real exit simulation — entry, stop, scale-out, recorded outcome — into a single consolidated table.",
     platform: "TradingView",
-    status: "private",
+    status: "published",
     version: "",
-    tradingview: "",
+    tradingview: "https://www.tradingview.com/script/0U67bc6C-EvoD-Trader-Range/",
     source: "EvoD_Trader_Range.pine",
     points: [
       "Range shape and market are independent pickers, so IB / ORB / EvoD ORB compose with any of three market opens.",
