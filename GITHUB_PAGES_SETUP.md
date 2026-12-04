@@ -4,8 +4,8 @@ The site lives in [`docs/`](docs/) and is published with GitHub Pages from
 the `main` branch. Everything in this file is done once; after that,
 editing the site is just editing `docs/assets/indicators.js`.
 
-- **Repository:** `brianseim/RangeBacktester`
-- **Default URL:** `https://brianseim.github.io/RangeBacktester/`
+- **Repository:** `brianseim/EvoDTrader`
+- **Default URL:** `https://brianseim.github.io/EvoDTrader/`
 - **Target domain:** `trader.evod.me`
 
 ---
@@ -30,7 +30,7 @@ In the repository on GitHub:
 
 The first build takes a minute or two. When it finishes the page shows a
 live link. Confirm the site works at
-`https://brianseim.github.io/RangeBacktester/` before touching DNS —
+`https://brianseim.github.io/EvoDTrader/` before touching DNS —
 if something is broken, you want to know now, while there's only one
 variable in play.
 
@@ -50,7 +50,7 @@ Three things that trip people up here:
 
 - The target is `brianseim.github.io` — **the account domain, with no
   repository path and no trailing slash.** Not
-  `brianseim.github.io/RangeBacktester`.
+  `brianseim.github.io/EvoDTrader`.
 - The host field is usually just `trader`, not the full
   `trader.evod.me`. Some providers want the full name. Check how existing
   records on the zone are written and match them.
@@ -126,7 +126,7 @@ block the script loads.
   files, so Jekyll adds nothing but build time.
 - `docs/404.html` uses absolute asset paths (`/assets/style.css`). That is
   correct once `trader.evod.me` serves the site from its root. On the
-  default `github.io/RangeBacktester/` URL the 404 page will render
+  default `github.io/EvoDTrader/` URL the 404 page will render
   unstyled — expected, and it fixes itself when the domain goes live.
 - The site is public the moment Pages is enabled, even though the
   repository's scripts aren't published on TradingView. Nothing on the

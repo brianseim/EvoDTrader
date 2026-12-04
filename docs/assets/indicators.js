@@ -52,17 +52,18 @@ const INDICATORS = [
   },
   {
     name: "EvoD Trader Tim Vesh inspired Keltner Channels",
-    tagline: "Tim Vesh-inspired Keltner channel touch alerts.",
+    tagline: "Two bands a side, and alerts when price tags any of them.",
     blurb:
-      "Keltner channel bands with alerting on band touches. Ported to MetaTrader 5 as well, so the same signal is available off TradingView.",
+      "A two-pair Keltner channel — an inner and an outer band on each side of the basis — with touch detection on all four. One band per side answers \"is price extended?\" with a yes or a no; two turn that into a gradient, and the shaded zone between them is where the distinction lives.",
     platform: "TradingView",
-    status: "private",
+    status: "published",
     version: "",
-    tradingview: "",
+    tradingview: "https://www.tradingview.com/script/Wk0BhBdD-EvoD-Trader-Tim-Vesh-inspired-Keltner-Channels/",
     source: "EvoD_Keltner_Touch_Alerts.pine",
     points: [
-      "Touch alerts on the upper and lower bands.",
-      "MetaTrader 5 port available in the same repository."
+      "A touch is the wick or the close, your choice, with an optional tolerance measured against each band’s own width so it scales with volatility.",
+      "Each band re-arms independently and fires on the first touch, instead of on every bar price rides along it.",
+      "Six alert conditions, plus a single dynamic alert that covers all four bands and names the price level it fired at."
     ]
   },
   {
@@ -129,7 +130,7 @@ const INDICATORS = [
 ];
 
 /* Repository the "Source" links point at. */
-const REPO_URL = "https://github.com/brianseim/RangeBacktester";
+const REPO_URL = "https://github.com/brianseim/EvoDTrader";
 
 /* Shown under the hero. Keep it to one or two sentences. */
 const INTRO =
