@@ -51,7 +51,7 @@ const INDICATORS = [
     ]
   },
   {
-    name: "EvoD Trader Keltner Channels",
+    name: "EvoD Trader Tim Vesh inspired Keltner Channels",
     tagline: "Tim Vesh-inspired Keltner channel touch alerts.",
     blurb:
       "Keltner channel bands with alerting on band touches. Ported to MetaTrader 5 as well, so the same signal is available off TradingView.",
