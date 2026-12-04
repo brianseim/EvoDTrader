@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EvoD Trader — Pine Script and trading tools</title>
+<meta name="description" content="Open-source Pine Script indicators and cross-platform trading tools for futures traders: range-breakout backtesting, volatility in dollars, Keltner alerts and data export.">
+<meta name="color-scheme" content="dark">
+
+<meta property="og:title" content="EvoD Trader">
+<meta property="og:description" content="Open-source Pine Script indicators and trading tools for futures traders.">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230a0d12'/><text x='16' y='23' font-family='monospace' font-size='18' font-weight='700' fill='%23f5c518' text-anchor='middle'>E</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">E</span>
+      <span>EvoD Trader</span>
+    </a>
+    <nav class="topnav">
+      <a href="#indicators">Indicators</a>
+      <a href="#install">Install</a>
+      <a href="#about">About</a>
+      <a href="https://github.com/brianseim/EvoDTrader">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Trading tools that speak in <span class="accent">dollars</span>.</h1>
+      <p class="lede" id="intro"></p>
+      <div class="readout">
+        EvoD RG: $111<br>
+        ATR(14): 11.1
+        <span class="dim">MGC &middot; ATR 11.1 &times; $10/pt</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="indicators">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Indicators &amp; strategies</h2>
+      </div>
+      <p class="section-sub">Every script is open source. Source links go straight to the repository.</p>
+
+      <div class="filters" id="filters" role="group" aria-label="Filter by platform"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="about" style="border-top:1px solid var(--border)">
+    <div class="wrap">
+      <div class="section-head"><h2>Who builds this</h2></div>
+      <div class="about">
+        <img class="about-photo" src="assets/headshot.jpg" alt="Brian Seim"
+             width="132" height="132" loading="lazy"
+             onerror="this.style.display='none'">
+        <div class="about-text">
+          <h3 class="about-name">Brian Seim</h3>
+          <p class="about-handle">EvoDTrader on TradingView</p>
+          <p>
+            I trade futures on funded prop accounts, where the risk rules are
+            enforced by the platform rather than by good intentions &mdash; a hard
+            daily loss limit and a trailing drawdown that doesn't care why the
+            trade went wrong.
+          </p>
+          <p>
+            Every tool here came out of that constraint. Not from wanting another
+            indicator on the chart, but from needing to answer a specific question
+            before the next trade: what is this move actually worth in dollars,
+            did this setup ever have an edge, and is this instrument's volatility
+            even appropriate for the account size.
+          </p>
+          <p>
+            It's all open source. If something is wrong, the code is right there
+            to check &mdash; which is the point.
+          </p>
+          <p class="about-links">
+            <a href="https://www.linkedin.com/in/brianseim/" rel="noopener">LinkedIn</a>
+            <a href="https://www.tradingview.com/u/EvoDTrader/" rel="noopener">TradingView</a>
+            <a href="https://github.com/brianseim" rel="noopener">GitHub</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install" style="border-top:1px solid var(--border)">
+    <div class="wrap prose">
+      <div class="section-head"><h2>Installing</h2></div>
+
+      <h3>TradingView (Pine Script)</h3>
+      <p>
+        Open the Pine Editor, choose <code>Open &rarr; New indicator</code>, delete the
+        template, paste the script and press <code>Add to chart</code>. Save it so it
+        persists in your account.
+      </p>
+      <p>
+        Scripts here target <strong>Pine v6</strong>. EvoD Trader Range is designed for
+        5-minute charts; the others are timeframe-agnostic.
+      </p>
+
+      <h3>ThinkOrSwim</h3>
+      <p>
+        <code>Studies &rarr; Edit Studies &rarr; Create</code>, paste the
+        <code>.ts</code> contents, name it and apply.
+      </p>
+
+      <h3>MetaTrader 5</h3>
+      <p>
+        Drop the <code>.mq5</code> file into
+        <code>MQL5/Indicators</code>, then compile it in MetaEditor and refresh the
+        Navigator panel.
+      </p>
+
+      <div class="callout">
+        <p>
+          <strong>These are measurement and backtesting tools, not signals to follow.</strong>
+          Backtested results come from simulated fills and do not include commissions,
+          exchange fees or slippage. Verify any script's behaviour on your own chart and
+          your own instrument before putting money behind it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <p class="disclaimer">
+        Nothing on this site is financial advice. Trading futures involves substantial
+        risk of loss and is not suitable for every investor.
+      </p>
+      <p>&copy; <span id="year"></span> EvoD Trader</p>
+    </div>
+    <div class="links">
+      <a href="https://github.com/brianseim/EvoDTrader">Repository</a>
+      <a href="https://github.com/brianseim/EvoDTrader/issues">Issues</a>
+      <a href="https://www.linkedin.com/in/brianseim/" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/indicators.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
