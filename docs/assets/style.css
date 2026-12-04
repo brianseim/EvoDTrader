@@ -238,3 +238,28 @@ footer .links { display: flex; gap: 18px; }
   * { transition: none !important; scroll-behavior: auto !important; }
   .card:hover { transform: none; }
 }
+
+/* ------------------------------------------------------------------ about */
+
+.about {
+  display: flex; gap: 26px; align-items: flex-start;
+  max-width: 760px;
+}
+.about-photo {
+  flex: none;
+  width: 132px; height: 132px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--border-lit);
+}
+.about-text { min-width: 0; }
+.about-text p {
+  margin: 0 0 13px;
+  color: var(--text-mid); font-size: 0.95rem;
+}
+.about-text p:last-child { margin-bottom: 0; }
+
+@media (max-width: 620px) {
+  .about { flex-direction: column; gap: 18px; }
+  .about-photo { width: 104px; height: 104px; }
+}
